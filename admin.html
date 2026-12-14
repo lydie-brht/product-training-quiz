@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulsecraft Quizzes — Admin Demo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="admin-page">
+    <a class="back-link" href="index.html">← Back to quiz</a>
+    <h1>Pulsecraft quizzes — activity</h1>
+    <p class="tagline">11 fictional people · 15 quiz completions · demo data</p>
+
+    <div class="admin-banner">
+      ⚠️ This is a static design mockup with invented names and dates — portfolio demo only, not a real tracking dashboard.
+    </div>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Person</th>
+          <th>Quiz</th>
+          <th>Entered</th>
+          <th>Completed</th>
+          <th>Best score</th>
+          <th>Last activity</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const FAKE_ACTIVITY = [
+      { person: "nova@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "3/3", last: "2026-12-14 14:08" },
+      { person: "nova@pulsecraft-demo.io", quiz: "sentiment-radar", entered: true, completed: true, score: "2/3", last: "2026-12-14 14:08" },
+      { person: "nova@pulsecraft-demo.io", quiz: "journey-maps", entered: true, completed: true, score: "3/3", last: "2026-12-07 12:20" },
+      { person: "nova@pulsecraft-demo.io", quiz: "smart-segments", entered: true, completed: false, score: "—", last: "2026-11-03 11:11" },
+      { person: "nova@pulsecraft-demo.io", quiz: "pulse-reports", entered: true, completed: true, score: "2/3", last: "2026-11-02 09:29" },
+      { person: "mika@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "2/3", last: "2026-10-29 14:49" },
+      { person: "theo@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "3/3", last: "2026-10-29 14:46" },
+      { person: "wren@pulsecraft-demo.io", quiz: "integration-hub", entered: true, completed: false, score: "—", last: "2026-10-29 14:46" },
+      { person: "suri@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: false, score: "—", last: "2026-10-29 14:46" },
+      { person: "kai@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "3/3", last: "2026-10-29 14:46" },
+      { person: "rafi@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "3/3", last: "2026-10-29 14:46" },
+      { person: "lumi@pulsecraft-demo.io", quiz: "integration-hub", entered: true, completed: true, score: "2/3", last: "2026-10-29 14:45" },
+      { person: "zia@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "2/3", last: "2026-10-29 14:45" },
+      { person: "oskar@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "2/3", last: "2026-10-29 14:44" },
+      { person: "pria@pulsecraft-demo.io", quiz: "feedback-inbox", entered: true, completed: true, score: "2/3", last: "2026-10-29 14:44" },
+    ];
+
+    const tbody = document.getElementById("admin-table-body");
+    FAKE_ACTIVITY.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${row.person}</td>
+        <td>${row.quiz}</td>
+        <td>${row.entered ? "✓" : ""}</td>
+        <td>${row.completed ? "✓" : ""}</td>
+        <td>${row.score}</td>
+        <td>${row.last}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

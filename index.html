@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulsecraft Product Training Quiz</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="app-main">
+      <section id="gate-screen" class="screen">
+        <h1>Pulsecraft Product Training</h1>
+        <p class="tagline">Customer feedback & engagement analytics for B2B teams</p>
+        <p>Enter your name to start the feature knowledge quiz.</p>
+        <input type="text" id="name-input" placeholder="Your name" />
+        <button id="enter-btn" class="primary-btn">Enter</button>
+      </section>
+
+      <section id="persona-screen" class="screen hidden">
+        <h1>Pulsecraft · Feature quiz</h1>
+        <p class="tagline">Pick the track that matches what you need right now.</p>
+        <div class="persona-grid">
+          <button class="persona-card" data-persona="sales">
+            <span class="persona-icon">💼</span>
+            <h3>Sales</h3>
+            <p>I want to know how to sell Pulsecraft features</p>
+          </button>
+          <button class="persona-card" data-persona="cs">
+            <span class="persona-icon">🛠️</span>
+            <h3>Customer Success</h3>
+            <p>I want to know how Pulsecraft features work</p>
+          </button>
+        </div>
+      </section>
+
+      <section id="home-screen" class="screen hidden">
+        <h1>Welcome, <span id="welcome-name"></span> 👋</h1>
+        <p class="tagline">Pulsecraft Product Training — feature & positioning quizzes</p>
+        <p><a class="back-link" id="change-persona-link">↺ Change track — <span id="current-persona-label"></span></a></p>
+        <div id="master-badge" class="badge-banner hidden">
+          🏆 Pulsecraft Certified — all modules completed!
+        </div>
+        <p id="overall-progress"></p>
+        <div id="module-list" class="module-list"></div>
+      </section>
+
+      <section id="quiz-screen" class="screen hidden">
+        <a class="back-link" id="quiz-back-link">← All modules</a>
+        <div class="quiz-header-banner">
+          <h2 id="quiz-module-title"></h2>
+          <p id="quiz-module-desc"></p>
+        </div>
+        <p id="quiz-progress"></p>
+        <p id="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="explanation-box" class="explanation-box hidden"></div>
+        <button id="next-btn" class="primary-btn hidden">Next</button>
+      </section>
+
+      <section id="result-screen" class="screen hidden">
+        <h1 id="result-title"></h1>
+        <p id="result-score"></p>
+        <div id="review-list" class="review-list"></div>
+        <button id="back-to-home" class="primary-btn">Back to modules</button>
+        <button id="restart-all" class="secondary-btn" style="margin-left: 0.75rem;">Reset all progress</button>
+      </section>
+
+      <footer>
+        Portfolio demo project — Pulsecraft is a fictional product built to showcase product marketing / enablement content design.
+        <br />
+        <a href="admin.html">View admin demo (sample data) →</a>
+      </footer>
+    </div>
+
+    <div id="crew-sidebar" class="hidden">
+      <div id="crew-panel"></div>
+    </div>
+  </div>
+
+  <script src="js/quiz-data.js"></script>
+  <script src="js/crew.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById("quiz-back-link").addEventListener("click", () => {
+      document.getElementById("back-to-home").click();
+    });
+  </script>
+</body>
+</html>
